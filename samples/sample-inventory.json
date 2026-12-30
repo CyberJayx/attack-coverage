@@ -1,0 +1,138 @@
+{
+    "_comment": "SYNTHETIC sample inventory for demonstration only. Rule names, log sources, dates and weights are invented; no real SIEM, feed or organisation is described.",
+    "asOf": "2026-12-30",
+    "rules": [
+        {
+            "enabled": true,
+            "id": "auth-brute-force",
+            "logSource": "idp-auth",
+            "logSourceFed": true,
+            "name": "Repeated password failures per account",
+            "partial": false,
+            "techniques": [
+                "T1110.001",
+                "T1110.003"
+            ],
+            "testedAt": "2026-12-02"
+        },
+        {
+            "enabled": true,
+            "id": "auth-spray-second",
+            "logSource": "vpn-auth",
+            "logSourceFed": true,
+            "name": "Password spraying, second rule set",
+            "partial": false,
+            "techniques": [
+                "attack.t1110.003"
+            ],
+            "testedAt": "2026-11-20"
+        },
+        {
+            "enabled": true,
+            "id": "auth-spray-third",
+            "logSource": "idp-auth",
+            "logSourceFed": true,
+            "name": "Password spraying, legacy copy",
+            "partial": false,
+            "techniques": [
+                "T1110.003"
+            ],
+            "testedAt": "2026-12-10"
+        },
+        {
+            "enabled": true,
+            "id": "credential-stuffing-hunt",
+            "logSource": "idp-auth",
+            "logSourceFed": true,
+            "name": "Distributed credential stuffing hunt (partial: one IdP only)",
+            "partial": true,
+            "techniques": [
+                "T1110.004"
+            ],
+            "testedAt": "2026-12-18"
+        },
+        {
+            "enabled": true,
+            "id": "powershell-logging",
+            "logSource": "edr-process",
+            "logSourceFed": true,
+            "name": "PowerShell script block alert",
+            "partial": false,
+            "techniques": [
+                "T1059.001"
+            ],
+            "testedAt": null
+        },
+        {
+            "enabled": true,
+            "id": "process-injection-label",
+            "logSource": "edr-memory",
+            "logSourceFed": false,
+            "name": "Process injection rule awaiting EDR feed",
+            "partial": false,
+            "techniques": [
+                "T1055"
+            ],
+            "testedAt": "2026-12-01"
+        },
+        {
+            "enabled": true,
+            "id": "impair-defenses-old-label",
+            "logSource": "edr-process",
+            "logSourceFed": true,
+            "name": "Security tool tampering (old ATT&CK label)",
+            "partial": false,
+            "techniques": [
+                "T1562.001"
+            ],
+            "testedAt": "2026-12-05"
+        },
+        {
+            "enabled": true,
+            "id": "c2-web-protocol-stale",
+            "logSource": "proxy",
+            "logSourceFed": true,
+            "name": "Web protocol C2 beacon rule",
+            "partial": false,
+            "techniques": [
+                "T1071.001"
+            ],
+            "testedAt": "2026-03-01"
+        },
+        {
+            "enabled": false,
+            "id": "exfil-disabled",
+            "logSource": "proxy",
+            "logSourceFed": true,
+            "name": "Exfiltration over alternative protocol (disabled in tuning)",
+            "partial": false,
+            "techniques": [
+                "T1048"
+            ],
+            "testedAt": "2026-12-15"
+        },
+        {
+            "enabled": true,
+            "id": "broken-labels",
+            "logSource": "idp-auth",
+            "logSourceFed": true,
+            "name": "Rule with malformed technique labels",
+            "partial": false,
+            "techniques": [
+                "attack.t999",
+                "not-a-technique"
+            ],
+            "testedAt": "2026-12-12"
+        }
+    ],
+    "threatProfile": {
+        "T1048": 9,
+        "T1055": 8,
+        "T1059.001": 7,
+        "T1071.001": 6,
+        "T1110.003": 4,
+        "T1110.004": 10,
+        "T1566.001": 5,
+        "T1685": 3
+    }
+}
